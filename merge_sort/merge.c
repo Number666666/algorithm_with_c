@@ -1,14 +1,17 @@
-void merge(int* arr, int start_first, int start_second, int full_size)
+void merge(int* arr, int left_idx, int mid_idx, int right_idx)
 {
-        int temp_arr[full_size];
-        int i = 0;
-		int sf = start_first;
-        int ss = start_second;
-        while(i != full_size)
+    int length_of_arr = right_idx - left_idx + 1;
+    int temp_arr[length_of_arr] = {};
+    int i = 0;
+    int li = left_idx;
+    int mi = mid_idx;
+    
+        
+        while(i != length_of_arr)
         {
-            if(start_first == ss)
+            if(li == mid_idx)
             {
-                for(int j = start_second; j < (sf + full_size); j++)
+                for(int j = mi; j <= right_idx; j++)
                 {
                     temp_arr[i] = arr[j];
                     ++i;
@@ -17,9 +20,9 @@ void merge(int* arr, int start_first, int start_second, int full_size)
                 break;
             }
 
-            if(start_second == sf + full_size)
+            if(mi == right_idx + 1)
             {
-                 for(int j = start_first; j < ss; j++)
+                 for(int j = li; j < mid_idx; j++)
                 {
                     temp_arr[i] = arr[j];
                     ++i;
@@ -28,21 +31,21 @@ void merge(int* arr, int start_first, int start_second, int full_size)
                 break;
             }
 
-            if(arr[start_first] <= arr[start_second])
+            if(arr[li] <= arr[mi])
             {
-                temp_arr[i] = arr[start_first];
-                ++start_first;
+                temp_arr[i] = arr[li];
+                ++li;
             }
             else
             {
-                temp_arr[i] = arr[start_second];
-                ++start_second;
+                temp_arr[i] = arr[mi];
+                ++mi;
             }
             ++i;
         }
         
-        for(int k = 0; k < full_size ;k++)
+        for(int k = 0; k < length_of_arr ;k++)
         {
-            arr[k] = temp_arr[k];
+            arr[left_idx + k] = temp_arr[k];
         }
 }
