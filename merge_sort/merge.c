@@ -2,14 +2,15 @@ void merge(int* arr, int start_first, int start_second, int full_size)
 {
         int temp_arr[full_size] = {};
         int i = 0;
-        int s = start_second;
+		int sf = start_first;
+        int ss = start_second;
         while(i != full_size)
         {
-            if(start_first == s)
+            if(start_first == ss)
             {
-                for(int j = start_second; j < full_size; j++)
+                for(int j = start_second; j < (sf + full_size); j++)
                 {
-                    temp_arr[j] = arr[j];
+                    temp_arr[i] = arr[j];
                 }
                 
                 break;
@@ -17,9 +18,9 @@ void merge(int* arr, int start_first, int start_second, int full_size)
 
             if(start_second == full_size)
             {
-                 for(int j = start_first; j < s; j++)
+                 for(int j = start_first; j < ss; j++)
                 {
-                    temp_arr[j] = arr[j];
+                    temp_arr[i] = arr[j];
                 }
                 
                 break;
