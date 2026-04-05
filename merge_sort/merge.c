@@ -1,6 +1,5 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <time.h>
 
 int* temp_arr;
 void merge_sort(int*, int, int);
@@ -84,7 +83,6 @@ void merge(int* arr, int left_idx, int mid_idx, int right_idx)
 int main()
 {
 
-	srand(time(NULL));
 	int ab[50] = {67,31,46,73,88,10,99,23,95,4,30,98,40,38,3,97,18,51,93,36,27,43,7,25,58,69,59,70,8,44,33,62,15,74,76,71,95,27,26,86,62,1,11,45,4,83,10,66,40,38};
 
 	for(int i = 0; i < 50; i++)
