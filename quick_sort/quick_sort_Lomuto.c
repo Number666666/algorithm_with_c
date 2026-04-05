@@ -1,7 +1,8 @@
 #include <stdio.h>
 
-int partitioning(int*, int, int);
-void quick_sort_Lomuto(int*, int, int);
+int partitioning_Lomuto(int*, int, int);
+int partitioning_Hoare(int*, int, int);
+void quick_sort(int*, int, int);
 
 int main()
 {
@@ -12,7 +13,7 @@ int main()
     }
 
     printf("\n");
-    printf("%d\n", partitioning(arr, 0, 49));
+    printf("%d\n", partitioning_Lomuto(arr, 0, 49));
 
     for(int i = 0; i < 50; i++)
     {
@@ -20,7 +21,7 @@ int main()
     }
     printf("\n");
 
-    quick_sort_Lomuto(arr, 0, 49);
+    quick_sort(arr, 0, 49);
 
     for(int i = 0; i < 50; i++)
     {
@@ -33,7 +34,7 @@ int main()
 
 
 
-int partitioning(int* arr, int first ,int last)
+int partitioning_Lomuto(int* arr, int first ,int last)
 {
     int last_element = arr[last];
     int i = first - 1;
@@ -55,13 +56,46 @@ int partitioning(int* arr, int first ,int last)
     return i;
 }
 
-void quick_sort_Lomuto(int* arr, int first, int last)
+int partitioning_Hoare(int* arr, int first, int last)
+{
+    int last_element = arr[last];
+    int right_index = last - 1;
+    int left_index = first;
+    int temp;
+
+    while(1)
+    {
+        while(arr[left_index] < last_element)
+        {
+            left_index++;
+        }
+        while(last_element <= arr[right_index])
+        {
+            right_index--;
+        }
+        if(right_index <= left_index)
+        {
+            break;
+        }
+        temp = arr[left_index];
+        arr[left_index] = arr[right_index];
+        arr[right_index] = temp;
+    }
+
+    temp = arr[left_index];
+    arr[left_index] = arr[last];
+    arr[last] = temp;
+
+    return left_index;
+}
+
+void quick_sort(int* arr, int first, int last)
 {
     if(last <= first)
     {
         return;
     }
-    int pivot = partitioning(arr, first, last);
-    quick_sort_Lomuto(arr, first, pivot - 1);
-    quick_sort_Lomuto(arr, pivot + 1, last);
+    int pivot = partitioning_Hoare(arr, first, last);
+    quick_sort(arr, first, pivot - 1);
+    quick_sort(arr, pivot + 1, last);
 }
